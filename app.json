@@ -38,7 +38,14 @@
           "imageWidth": 200
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L’application accède à vos photos pour choisir votre photo de profil.",
+          "cameraPermission": "L’application utilise l’appareil photo pour prendre votre photo de profil."
+        }
+      ]
     ],
     "scheme": "concoursci",
     "extra": {

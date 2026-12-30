@@ -33,7 +33,7 @@ function StudentHome({ d, user }) {
   const st = d.student;
   return (
     <>
-      <H1>Bonjour {user.first_name} 👋</H1>
+      <H1>Bonjour {user.first_name}</H1>
       <P muted style={{ marginBottom: 16 }}>N° {st.candidate_number} · {st.level_name}{st.series_code ? ` ${st.series_code}` : ''} · {st.school_name}</P>
       {st.status !== 'verified' && <Alert tone="warning">Inscription en cours de vérification : vous pourrez composer après validation.</Alert>}
       <Kpi color="purple" icon="file-lines" label="Épreuves programmées" value={k.exams} pill={`${k.done} passée(s)`} />

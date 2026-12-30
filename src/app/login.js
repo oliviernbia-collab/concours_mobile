@@ -82,14 +82,15 @@ export default function Login() {
             <Button title="Se connecter" icon="right-to-bracket" onPress={submit} loading={busy} disabled={!identifier || !password} />
             </>)}
             <P muted small style={{ textAlign: 'center', marginTop: 14 }}>Mot de passe oublié ? Adressez-vous à votre établissement ou appelez le {CONTACT.phone}.</P>
-            <View style={{ marginTop: 22, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, borderRadius: 12, padding: 12 }}>
+            {/* Comptes de démonstration : affichés uniquement en développement (__DEV__) */}
+            {__DEV__ && <View style={{ marginTop: 22, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, borderRadius: 12, padding: 12 }}>
               <Text style={{ fontFamily: fonts.bold, fontSize: 12.5, color: colors.text, marginBottom: 6 }}>Comptes de démonstration</Text>
               {DEMO.map(([l, u, p]) => (
                 <Pressable key={u} onPress={() => { setId(u); setPwd(p); }} style={{ paddingVertical: 7, flexDirection: 'row', justifyContent: 'space-between' }}>
                   <P small>{l}</P><P small muted>{u}</P>
                 </Pressable>
               ))}
-            </View>
+            </View>}
             <P muted small style={{ textAlign: 'center', marginTop: 16, fontSize: 11 }}>Serveur : {API_URL}</P>
           </View>
         </ScrollView>

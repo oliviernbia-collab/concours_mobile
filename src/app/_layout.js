@@ -43,6 +43,7 @@ function Root() {
       <Stack.Screen name="certificats" options={{ title: 'Mes certificats' }} />
       <Stack.Screen name="reclamations" options={{ title: 'Réclamations' }} />
       <Stack.Screen name="avis" options={{ title: 'Donner mon avis' }} />
+      <Stack.Screen name="contact" options={{ title: 'Contacter l’administration' }} />
     </Stack>
   );
 }
