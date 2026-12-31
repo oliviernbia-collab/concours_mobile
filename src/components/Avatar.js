@@ -13,7 +13,8 @@ import { colors, fonts } from '../lib/theme';
 const SIZE = 256; // côté de la photo envoyée (px)
 
 export function UserAvatar({ user, size = 54, uri }) {
-  const src = uri || (user?.avatar_url ? fileUrl(user.avatar_url) : null);
+  // Cloudinary (https…) tel quel, sinon chemin relatif servi par l'API
+  const src = uri || (!user?.avatar_url ? null : user.avatar_url.startsWith('https://') ? user.avatar_url : fileUrl(user.avatar_url));
   const box = { width: size, height: size, borderRadius: size / 2 };
   if (src) return <Image source={{ uri: src }} style={[box, { backgroundColor: colors.primary50 }]} accessibilityIgnoresInvertColors />;
   return (
